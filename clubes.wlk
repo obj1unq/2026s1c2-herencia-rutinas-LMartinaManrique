@@ -20,7 +20,6 @@ class Club{
 class Predio {
     const property rutinas = []
 
-
     method caloriasTotalQuemadasDePersona(persona) {
         return rutinas.sum({ rutina => rutina.caloriasQuemadas(persona.tiempo()) })
     }
