@@ -5,13 +5,16 @@ class Persona{
     var property pesoActual
 
     method realizarRutina(rutina){
-        if (self.puedeHacerRutina(rutina)){
-         pesoActual = pesoActual - self.kilosPerdidos(rutina)
-        }
-        else{
+        self.verificarRutina(rutina)
+        pesoActual = pesoActual - self.kilosPerdidos(rutina)
+    }
+
+    method verificarRutina(rutina){
+        if(not self.puedeHacerRutina(rutina)){
             self.error("esta persona la puede palmar con esta rutina.")
         }
     }
+
 
     method tiempo()
     
@@ -25,7 +28,8 @@ class Persona{
 
 class PersonaSedentaria inherits Persona{
 
-    var property tiempo
+    const tiempo
+
 
     override method tiempo() = tiempo
     override method kilosPorCalorias() = 7000
@@ -37,7 +41,11 @@ class PersonaSedentaria inherits Persona{
 
 class PersonaAtleta inherits Persona{
 
-    const property tiempo = 90
+    const tiempo = 90
+
+    override method tiempo() {
+      return tiempo
+    }
     
     override method kilosPorCalorias() = 8000
 

@@ -12,7 +12,7 @@ class Rutina{
 
 class Running inherits Rutina{
 
-    var property intensidad
+    const  intensidad
 
     override method intensidad() = intensidad
 

@@ -2,7 +2,7 @@ import personas.*
 import gimnasia.*
 
 class Club{
-    const property predios = []
+    const predios = []
 
     method mejorPredioParaPersona(persona) {
         return predios.max({ predio => predio.caloriasTotalQuemadasDePersona(persona) })
@@ -18,7 +18,7 @@ class Club{
 }
 
 class Predio {
-    const property rutinas = []
+    const rutinas = []
 
     method caloriasTotalQuemadasDePersona(persona) {
         return rutinas.sum({ rutina => rutina.caloriasQuemadas(persona.tiempo()) })
